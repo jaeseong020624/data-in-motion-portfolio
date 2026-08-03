@@ -97,7 +97,7 @@ export default function Home() {
 
     <section className="contact section-dark" id="contact">
       <FadeIn><p className="section-label">05 / CONTACT</p></FadeIn><FadeIn><h2 className="gradient-heading">LET&apos;S TURN<br />DATA INTO<br /><em>IMPACT.</em></h2></FadeIn>
-      <FadeIn delay={0.1} className="contact-bottom"><p>함께 해결하고 싶은 데이터 문제가 있다면 연락해 주세요.</p><div className="contact-links"><span><Mail size={20} /> 이메일 추가 예정</span><span><Database size={20} /> GitHub 링크 추가 예정</span></div></FadeIn>
+      <FadeIn delay={0.1} className="contact-bottom"><p>함께 해결하고 싶은 데이터 문제가 있다면 연락해 주세요.</p><div className="contact-links"><span><Mail size={20} /> 이메일 추가 예정</span><a href="https://github.com/jaeseong020624" target="_blank" rel="noreferrer"><Database size={20} /> github.com/jaeseong020624 <ArrowUpRight size={16} /></a></div></FadeIn>
       <footer><span>BIG DATA APPLICATION STUDENT</span><a href="#top">BACK TO TOP ↑</a><span>© 2026 PORTFOLIO</span></footer>
     </section>
   </main>;
