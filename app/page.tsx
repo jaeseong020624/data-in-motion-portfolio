@@ -17,13 +17,17 @@ const projects = [
   { number: "03", title: "YOLO 군중 밀집 경고 시스템", category: "PERSONAL · 2학년 2학기", summary: "영상 속 사람을 탐지하고 설정한 임계값을 넘으면 경고 메시지와 현장 이미지를 전송하는 군중 밀집 감지 시스템을 구현했습니다.", details: ["YOLO 기반 사람 객체 탐지", "탐지 인원 자동 집계", "위험 판단 임계값 설정", "경고 메시지 및 이미지 전송"], tech: ["Python", "YOLO", "OpenCV", "Object Detection"], accent: "lime", visual: "crowd" },
   { number: "04", title: "횡단보도 검출 및 도색 분석", category: "PERSONAL · 2학년 1학기", summary: "도로 이미지의 원근을 보정한 뒤 임계값 처리와 형태학적 연산으로 횡단보도를 검출하고 도색 상태와 실패 사례를 분석했습니다.", details: ["로드뷰·도로 이미지 수집", "Perspective Warping으로 원근 보정", "임계값·형태학적 연산 적용", "성공·실패 사례 비교 발표"], tech: ["Python", "OpenCV", "Warping", "Thresholding"], accent: "blue", visual: "crosswalk" },
   { number: "05", title: "날씨 조회 & 텔레그램 알림", category: "PERSONAL · 3학년 2학기", summary: "도시별 날씨를 웹에서 조회하고 정해진 시간에 텔레그램으로 자동 전송하는 API 기반 서비스를 구축했습니다.", details: ["외부 날씨 API 데이터 호출", "Flask 웹페이지와 API 연결", "Telegram Bot 메시지 전송", "Linux Cron 자동 실행 설정"], tech: ["Flask", "Weather API", "Telegram Bot", "Linux"], accent: "pink", visual: "weather" },
+  { number: "06", title: "계약종별 전력 사용 패턴 분석과 이상지역의 향후 전력 수요 예측", category: "DATA MINING · TEAM PROJECT · 3학년 1학기", summary: "계약종별 전력 사용 패턴을 분석하고 이상지역의 향후 전력 수요를 예측한 데이터 마이닝 팀 프로젝트입니다.", details: ["프로젝트 주제 우선 등록", "담당 역할 추후 업데이트 예정", "분석 과정 추후 업데이트 예정", "성과 및 결과 추후 업데이트 예정"], tech: ["Data Mining", "Team Project"], accent: "orange", visual: "metro" },
+  { number: "07", title: "전기차 충전소 인프라 분석", category: "DATA VISUALIZATION · TEAM PROJECT · 3학년 1학기", summary: "전기차 충전소 인프라를 분석하고 지역 간 접근성과 보급률을 비교해 시각화한 팀 프로젝트입니다.", details: ["지역 간 충전소 접근성 비교", "지역별 인프라 보급률 비교", "세부 데이터 및 지표 추후 업데이트 예정", "담당 역할 추후 업데이트 예정"], tech: ["Data Visualization", "EV Infrastructure"], accent: "blue", visual: "crosswalk" },
+  { number: "08", title: "도로의 구조적 특성이 시간 가치 비용에 미치는 영향 분석", category: "SMART CITY · TEAM PROJECT · 3학년 2학기", summary: "도로의 구조적 특성과 시간 가치 비용의 관계를 분석한 스마트시티 팀 프로젝트입니다.", details: ["프로젝트 주제 우선 등록", "사용 데이터 추후 업데이트 예정", "분석 방법 추후 업데이트 예정", "담당 역할 및 결과 추후 업데이트 예정"], tech: ["Smart City", "Urban Data"], accent: "violet", visual: "ocean" },
+  { number: "09", title: "유전체 언어모델의 변이 민감도 개선 및 성능평가", category: "ARTIFICIAL INTELLIGENCE · TEAM PROJECT · 3학년 2학기", summary: "유전체 언어모델의 변이 민감도를 개선하고 성능을 평가한 인공지능 팀 프로젝트입니다.", details: ["프로젝트 주제 우선 등록", "모델 구성 추후 업데이트 예정", "평가 지표 추후 업데이트 예정", "담당 역할 및 결과 추후 업데이트 예정"], tech: ["AI", "Genomic Language Model"], accent: "lime", visual: "crowd" },
 ];
 
 const timeline = [
   { year: "2학년 1학기", title: "영상처리", body: "횡단보도 검출 개인 프로젝트" },
   { year: "2학년 2학기", title: "머신러닝 · 이미지 분석", body: "지하철 통행량 예측 장려상 · YOLO 군중 경고 시스템" },
-  { year: "3학년 1학기", title: "오픈 데이터 분석", body: "팀 프로젝트 · 추후 업데이트 예정", pending: true },
-  { year: "3학년 2학기", title: "프로그램 호환 · 스마트시티 · 인공지능", body: "날씨 조회 및 텔레그램 자동 알림 서비스" },
+  { year: "3학년 1학기", title: "오픈 데이터 분석 · 데이터 마이닝 · 데이터 시각화", body: "전력 사용 패턴 및 수요 예측 · 전기차 충전소 인프라 분석" },
+  { year: "3학년 2학기", title: "프로그램 호환 · 스마트시티 · 인공지능", body: "날씨 자동 알림 · 도로 구조와 시간 가치 비용 분석 · 유전체 언어모델 성능평가" },
   { year: "4학년 1학기", title: "파이썬 응용 · 딥러닝 응용", body: "해양쓰레기 유입 위험도 예측 공모전" },
 ];
 
@@ -32,12 +36,12 @@ function FadeIn({ children, delay = 0, className = "" }: { children: React.React
 }
 
 function DataPortrait() {
-  return <motion.div className="data-portrait" initial={{ opacity: 0, scale: 0.9, y: 50 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}>
-    <div className="portrait-grid" /><div className="orbit orbit-one" /><div className="orbit orbit-two" />
-    <img className="profile-character" src="./profile-3d.png" alt="포트폴리오 3D 캐릭터 프로필" />
-    <div className="portrait-badge"><Database size={22} strokeWidth={1.4} /><span>DATA</span><small>ANALYZE · MODEL · BUILD</small></div>
-    <div className="data-chip chip-one">01</div><div className="data-chip chip-two">PY</div><div className="data-chip chip-three">AI</div>
-  </motion.div>;
+  return <div className="data-portrait">
+    <motion.div className="portrait-motion" initial={{ opacity: 0, scale: 0.92, y: 48 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+      <img className="profile-character" src="./profile-3d-cutout.png" alt="포트폴리오 3D 캐릭터 프로필" />
+      <div className="portrait-caption"><span>DATA ANALYST</span><small>ANALYZE · MODEL · BUILD</small></div>
+    </motion.div>
+  </div>;
 }
 
 function ProjectVisual({ type }: { type: string }) {
@@ -64,12 +68,12 @@ export default function Home() {
       <motion.nav initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} aria-label="주요 메뉴">
         <a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a><a href="#contact">CONTACT</a>
       </motion.nav>
-      <motion.div className="hero-title-wrap" initial={{ opacity: 0, y: 45 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}><p className="hero-kicker">BIG DATA APPLICATION · PORTFOLIO 2026</p><h1 className="gradient-heading">DATA<br />IN MOTION</h1></motion.div>
+      <motion.div className="hero-title-wrap" initial={{ opacity: 0, y: 45 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}><p className="hero-kicker">BIG DATA APPLICATION · PORTFOLIO 2026</p><h1 className="gradient-heading">HI, I&apos;M<br />JAESEONG</h1></motion.div>
       <DataPortrait />
       <div className="hero-bottom">
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }}>데이터를 정리하고 분석해<br />실제 문제를 해결하는<br />빅데이터 응용학과 4학년</motion.p>
         <motion.a className="primary-button" href="#projects" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}>프로젝트 보기 <ArrowDownRight size={18} /></motion.a>
-      </div><span className="hero-index">05 PROJECTS / 01 AWARD</span>
+      </div><span className="hero-index">09 PROJECTS / 01 AWARD</span>
     </section>
 
     <section className="ticker" aria-label="핵심 기술"><motion.div animate={{ x: ["0%", "-50%"] }} transition={{ duration: 25, repeat: Infinity, ease: "linear" }}>{Array.from({ length: 2 }).map((_,group) => <span key={group}>PYTHON <i>✦</i> MACHINE LEARNING <i>✦</i> COMPUTER VISION <i>✦</i> DATA STORYTELLING <i>✦</i> API AUTOMATION <i>✦</i></span>)}</motion.div></section>
@@ -77,7 +81,7 @@ export default function Home() {
     <section className="about section-dark" id="about">
       <FadeIn><p className="section-label">01 / ABOUT</p></FadeIn><FadeIn delay={0.1}><h2 className="gradient-heading section-title">ABOUT ME</h2></FadeIn>
       <div className="about-grid"><FadeIn className="about-statement"><p>복잡한 데이터를 <em>이해 가능한 흐름</em>으로 바꾸고, 분석을 <em>작동하는 결과물</em>로 연결합니다.</p></FadeIn>
-        <FadeIn delay={0.15} className="about-detail"><span>현재</span><p>빅데이터 응용학과 4학년으로 데이터 전처리부터 머신러닝, 컴퓨터 비전, API 기반 서비스 구현까지 경험했습니다. 결과만 제시하기보다 문제를 정의하고 실패 원인을 기록하는 분석가를 지향합니다.</p><div className="metric-row"><div><strong>05</strong><small>PROJECTS</small></div><div><strong>04</strong><small>SEMESTERS</small></div><div><strong>01</strong><small>AWARD</small></div></div></FadeIn>
+        <FadeIn delay={0.15} className="about-detail"><span>현재</span><p>빅데이터 응용학과 4학년으로 데이터 전처리부터 머신러닝, 컴퓨터 비전, API 기반 서비스 구현까지 경험했습니다. 결과만 제시하기보다 문제를 정의하고 실패 원인을 기록하는 분석가를 지향합니다.</p><div className="metric-row"><div><strong>09</strong><small>PROJECTS</small></div><div><strong>05</strong><small>SEMESTERS</small></div><div><strong>01</strong><small>AWARD</small></div></div></FadeIn>
       </div>
     </section>
 
