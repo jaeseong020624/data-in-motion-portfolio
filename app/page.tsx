@@ -44,7 +44,7 @@ function Magnet({ children }: { children: React.ReactNode }) {
 
     let frame = 0;
     const reset = () => {
-      element.style.transition = "transform 0.6s ease-in-out";
+      element.style.transition = "transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)";
       element.style.transform = "translate3d(0, 0, 0)";
     };
     const followPointer = (event: PointerEvent) => {
@@ -56,9 +56,9 @@ function Magnet({ children }: { children: React.ReactNode }) {
         const outsideY = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
         if (Math.hypot(outsideX, outsideY) > 150) return reset();
 
-        const x = Math.max(-42, Math.min(42, (event.clientX - (rect.left + rect.width / 2)) / 3));
-        const y = Math.max(-32, Math.min(32, (event.clientY - (rect.top + rect.height / 2)) / 3));
-        element.style.transition = "transform 0.3s ease-out";
+        const x = Math.max(-14, Math.min(14, (event.clientX - (rect.left + rect.width / 2)) / 3));
+        const y = Math.max(-9, Math.min(9, (event.clientY - (rect.top + rect.height / 2)) / 3));
+        element.style.transition = "transform 0.28s ease-out";
         element.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       });
     };
@@ -80,8 +80,8 @@ function DataPortrait() {
     <motion.div className="portrait-motion" initial={{ opacity: 0, scale: 0.92, y: 48 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}>
       <Magnet>
         <img className="profile-character" src="./profile-3d-cutout.png" alt="포트폴리오 3D 캐릭터 프로필" />
-        <div className="portrait-caption"><span>DATA ANALYST</span><small>ANALYZE · MODEL · BUILD</small></div>
       </Magnet>
+      <div className="portrait-caption"><span>DATA ANALYST</span><small>ANALYZE · MODEL · BUILD</small></div>
     </motion.div>
   </div>;
 }
