@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Award, Database, Mail } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 const skills = [
   { number: "01", title: "DATA ANALYSIS", description: "Pandas와 NumPy를 활용한 데이터 정제, 결합, 탐색적 분석 및 시각화", tags: ["Python", "Pandas", "NumPy", "EDA"] },
@@ -35,11 +35,53 @@ function FadeIn({ children, delay = 0, className = "" }: { children: React.React
   return <motion.div className={className} initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.75, delay, ease: [0.25, 0.1, 0.25, 1] }}>{children}</motion.div>;
 }
 
+function Magnet({ children }: { children: React.ReactNode }) {
+  const magnetRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = magnetRef.current;
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = 0;
+    const reset = () => {
+      element.style.transition = "transform 0.6s ease-in-out";
+      element.style.transform = "translate3d(0, 0, 0)";
+    };
+    const followPointer = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return reset();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = element.parentElement?.getBoundingClientRect() ?? element.getBoundingClientRect();
+        const outsideX = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right);
+        const outsideY = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
+        if (Math.hypot(outsideX, outsideY) > 150) return reset();
+
+        const x = Math.max(-42, Math.min(42, (event.clientX - (rect.left + rect.width / 2)) / 3));
+        const y = Math.max(-32, Math.min(32, (event.clientY - (rect.top + rect.height / 2)) / 3));
+        element.style.transition = "transform 0.3s ease-out";
+        element.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+    };
+
+    window.addEventListener("pointermove", followPointer, { passive: true });
+    window.addEventListener("blur", reset);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", followPointer);
+      window.removeEventListener("blur", reset);
+    };
+  }, []);
+
+  return <div className="magnet-portrait" ref={magnetRef}>{children}</div>;
+}
+
 function DataPortrait() {
   return <div className="data-portrait">
     <motion.div className="portrait-motion" initial={{ opacity: 0, scale: 0.92, y: 48 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}>
-      <img className="profile-character" src="./profile-3d-cutout.png" alt="포트폴리오 3D 캐릭터 프로필" />
-      <div className="portrait-caption"><span>DATA ANALYST</span><small>ANALYZE · MODEL · BUILD</small></div>
+      <Magnet>
+        <img className="profile-character" src="./profile-3d-cutout.png" alt="포트폴리오 3D 캐릭터 프로필" />
+        <div className="portrait-caption"><span>DATA ANALYST</span><small>ANALYZE · MODEL · BUILD</small></div>
+      </Magnet>
     </motion.div>
   </div>;
 }
