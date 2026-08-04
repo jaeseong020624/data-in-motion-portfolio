@@ -11,3 +11,10 @@
 4. 화면에 표시되는 로컬 주소를 브라우저에서 엽니다.
 
 배포용 결과물은 `npm run build`로 확인할 수 있습니다.
+
+## 공개 주소
+
+- GitHub Pages: https://jaeseong020624.github.io/data-in-motion-portfolio/
+- GitHub 저장소: https://github.com/jaeseong020624/data-in-motion-portfolio
+
+GitHub Pages용 정적 결과물은 `npm run build:pages`로 `docs/`에 생성됩니다.
