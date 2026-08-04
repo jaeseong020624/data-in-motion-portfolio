@@ -34,7 +34,8 @@ function FadeIn({ children, delay = 0, className = "" }: { children: React.React
 function DataPortrait() {
   return <motion.div className="data-portrait" initial={{ opacity: 0, scale: 0.9, y: 50 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}>
     <div className="portrait-grid" /><div className="orbit orbit-one" /><div className="orbit orbit-two" />
-    <div className="portrait-core"><Database size={44} strokeWidth={1.4} /><span>DATA</span><small>ANALYZE · MODEL · BUILD</small></div>
+    <img className="profile-character" src="./profile-3d.png" alt="포트폴리오 3D 캐릭터 프로필" />
+    <div className="portrait-badge"><Database size={22} strokeWidth={1.4} /><span>DATA</span><small>ANALYZE · MODEL · BUILD</small></div>
     <div className="data-chip chip-one">01</div><div className="data-chip chip-two">PY</div><div className="data-chip chip-three">AI</div>
   </motion.div>;
 }
